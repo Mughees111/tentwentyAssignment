@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["jest"],
   },
-  "include": ["**/*.ts", "**/*.tsx", "src/assets/icons.js", "src/navigations/navigations.js"],
+  "include": ["**/*.ts", "**/*.tsx", "src/assets/icons.js", "src/navigations/navigations.js", "src/screens/Home.jsx", "src/components/common/ProductImagesSlider.js"],
   "exclude": ["**/node_modules", "**/Pods"]
 }

@@ -1,4 +1,4 @@
 export const images = {
-    moviesMask: require('./moviesMask.png'),
-    detailsMask: require('./detailsMask.png'),
+    locationPerson: require('./locationPerson.png'),
+    heroImg: require('./heroImg.png'),
 }

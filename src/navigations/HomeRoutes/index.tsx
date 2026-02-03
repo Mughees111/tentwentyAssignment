@@ -10,57 +10,49 @@ import { Text, View, TouchableOpacity, StyleSheet, Image, Platform } from 'react
 import { Icons } from '../../assets/icons/svgs';
 
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Watch from '../../screens/Watch';
-import WatchDetails from '../../screens/Watch/WatchDetails';
-import GetTickets from '../../screens/Watch/GetTickets';
-import SelectSeats from '../../screens/Watch/SelectSeats';
-import SearchMovies from '../../screens/Watch/SearchMovies';
+import Home from '../../screens/Home';
+import ProductDetails from '../../screens/ProductDetails';
+import ChatsScreen from '../../screens/Chats';
+import ChatDetails from '../../screens/ChatDetails';
+
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
 
 
-const Home = () => {
-    return <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}>
-        <Text>Navigate to Watch screen to see the movies list</Text>
-    </View>
-}
 
 
-const WatchStack = () => {
-    return (
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="WatchMain" component={Watch} />
-            <Stack.Screen name="WatchDetails" component={WatchDetails} />
-            <Stack.Screen name="SearchMovies" component={SearchMovies} />
-        </Stack.Navigator>
-    )
-}
 
 const TABS = [
     {
         name: "Home",
         component: Home,
-        label: "Dashboard",
+        label: "Home",
         icon: Icons.dashboardIcon,
     },
     {
-        name: "WatchStack",
-        component: WatchStack,
-        label: "Watch",
-        icon: Icons.watchBottomIcon,
+        name: "Chat",
+        component: ChatsScreen,
+        label: "Chat",
+        icon: Icons.chatBottomIcon,
     },
     {
-        name: "Media",
+        name: "Sell",
         component: Home,
-        label: "Media Library",
-        icon: Icons.mediaLibraryBottomIcon,
+        label: "Sell",
+        icon: Icons.sellIcon,
     },
     {
-        name: "More",
+        name: "MyListings",
         component: Home,
-        label: "More",
-        icon: Icons.moreBottomIcon,
+        label: "My Listings",
+        icon: Icons.listingIcon,
+    },
+    {
+        name: "Account",
+        component: Home,
+        label: "Account",
+        icon: Icons.accountBottomIcon,
     },
 ]
 
@@ -80,9 +72,6 @@ const BottomTabStack = () => {
                 tabBarInactiveBackgroundColor: colors.primary,
                 tabBarStyle: {
                     backgroundColor: colors.primary,
-                    borderTopLeftRadius: 27,
-                    borderTopRightRadius: 27,
-                    overflow: 'hidden',
                     height: 75,
                 },
             }}
@@ -96,6 +85,7 @@ const BottomTabStack = () => {
                         tabBarLabel: ({ focused }) => renderLabel(label, focused),
                         tabBarIcon: ({ focused }) => (
                             <Icon
+                                focused={focused}
                                 color={
                                     focused ? colors.textWhite : colors.primaryLight
                                 }
@@ -114,9 +104,8 @@ const HomeRoutes = () => {
         <Stack.Navigator
             screenOptions={{ headerShown: false }}>
             <Stack.Screen name="BottomTabStack" component={BottomTabStack} />
-            <Stack.Screen name="GetTickets" component={GetTickets} />
-            <Stack.Screen name="SelectSeats" component={SelectSeats} />
-
+            <Stack.Screen name="ProductDetails" component={ProductDetails} />
+            <Stack.Screen name="ChatDetails" component={ChatDetails} />
         </Stack.Navigator>
     )
 }
@@ -126,13 +115,13 @@ export default HomeRoutes
 
 const styles = StyleSheet.create({
     inActiveText: {
-        fontFamily: fonts.PRe,
+        fontFamily: fonts.PMe,
         fontSize: getFontSize(10),
-        color: colors.primaryLight,
+        color: colors.textWhite,
         marginTop: getHeight(0.5)
     },
     activeText: {
-        fontFamily: fonts.PSBo,
+        fontFamily: fonts.PBo,
         fontSize: getFontSize(10),
         color: colors.textWhite,
         marginTop: getHeight(0.5)

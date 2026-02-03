@@ -1,6 +1,6 @@
 export const colors = {
-    primary: '#2E2739',
-    white: '##F6F6FA',
+    primary: '#000000',
+    white: '#fff',
     primaryLight: '#827D88',
     skyBlue: '#61C3F2',
     grey: '#DBDBDF',
@@ -9,9 +9,9 @@ export const colors = {
     purple: '#564CA3',
     yellow: '#CD9D0F',
     textWhite: '#ffffff',
-    primaryText: '#202C43',
-    appBg: '#F6F6FA',
+    primaryText: '#00000',
+    appBg: '#FFFFFF',
     appBgSecondary: '#EFEFEF',
-    textGrey:'#8F8F8F',
+    textGrey: '#8F8F8F',
 
 }
